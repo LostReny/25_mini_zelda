@@ -17,7 +17,7 @@ public class Game extends Canvas implements Runnable, KeyListener{
 	public static int WIDTH = 640, HEIGHT = 480;
 	public static int SCALE = 3;
 	
-	public Player player;
+	public static Player player;
 	public World world;
 	
 	public List<Inimigo> inimigos = new ArrayList<Inimigo>();
@@ -30,7 +30,7 @@ public class Game extends Canvas implements Runnable, KeyListener{
 		
 		player = new Player(220,220);
 		world = new World();
-		inimigos.add(new Inimigo(220,220));
+		inimigos.add(new Inimigo(140,140));
 		
 	}
 	

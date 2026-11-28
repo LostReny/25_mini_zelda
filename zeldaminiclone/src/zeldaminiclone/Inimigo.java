@@ -8,7 +8,7 @@ import java.util.List;
 
 public class Inimigo extends Rectangle{
 	
-	public int spd = 3;
+	public int spd = 1;
 	public int right = 1, up = 0, down = 0, left = 0 , shoot = 0;
 	public int dir = 1;
 	public int diry = 1;
@@ -35,12 +35,36 @@ public class Inimigo extends Rectangle{
 	public Inimigo(int x, int y) {
 		super(x,y,32,32);
 	}
+	
+	// ele vai atrás do persongaem 
+	// se a posição dele for menor que a posição do player, ele vai tentar chegar a essa posição
+	public void perseguirPlayer() {
+		Player p = Game.player;
+		
+		if(x < p.x) {
+			x+=spd;
+		} else if (x > p.x) {
+			x-=spd;
+		}
+		
+		if(y < p.y) {
+			y+=spd;
+		}else if(y > p.y) {
+			y-=spd;
+		}
+	}
 		
 	public void tick() {
+		
+		perseguirPlayer();
 		boolean moved = true;
-		if(right == 1 && World.isFree(x+spd, y)) {
+		/*if(right == 1 && World.isFree(x+spd, y)) {
 			x++;
-		}
+		}*/
+		
+		//05:07 - curso danki
+		
+		
 		
 		if(moved) {
 			curFrames++;
